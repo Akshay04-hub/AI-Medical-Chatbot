@@ -1,0 +1,238 @@
+.prediction-card {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-top: 1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+}
+
+.prediction-card.minor-border {
+  border: 1px solid var(--gray-200);
+  border-left: 5px solid var(--teal);
+}
+
+.prediction-card.severe-border {
+  border: 1px solid var(--gray-200);
+  border-left: 5px solid var(--danger);
+}
+
+/* Header */
+.prediction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.disease-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.disease-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-top: 0.1rem;
+}
+
+.severity-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.severity-badge.minor {
+  background-color: var(--teal-light);
+  color: var(--teal);
+}
+
+.severity-badge.severe {
+  background-color: var(--danger-light);
+  color: var(--danger);
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+/* Metrics / Confidence */
+.metric-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.metric-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray-500);
+}
+
+.confidence-indicator-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.progress-bar-wrapper {
+  flex: 1;
+  height: 8px;
+  background-color: var(--gray-200);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease-out;
+}
+
+.progress-green {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.progress-orange {
+  background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.progress-red {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.confidence-text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Sections */
+.prediction-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-top: 1px solid var(--gray-100);
+  padding-top: 0.85rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.title-icon {
+  color: var(--primary);
+}
+
+.description-text {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+.precautions-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-left: 0.25rem;
+}
+
+.precaution-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--gray-600);
+}
+
+.precaution-item .bullet {
+  color: var(--teal);
+  font-weight: bold;
+}
+
+/* Action Box */
+.prediction-action-box {
+  border-top: 1px solid var(--gray-100);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.action-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.action-icon {
+  padding: 0.5rem;
+  border-radius: 10px;
+}
+
+.action-icon.minor-icon {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.action-icon.severe-icon {
+  background-color: var(--danger-light);
+  color: var(--danger);
+}
+
+.action-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.action-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.action-body {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.action-body.minor-bg {
+  background-color: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.action-body.severe-bg {
+  background-color: var(--danger-light);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+.recommendation-text {
+  margin: 0;
+}

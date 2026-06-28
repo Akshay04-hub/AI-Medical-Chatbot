@@ -1,0 +1,307 @@
+.message-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.user-row {
+  flex-direction: row-reverse;
+}
+
+.bot-row {
+  flex-direction: row;
+}
+
+/* Avatars */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.user-avatar {
+  background-color: var(--gray-700);
+  color: var(--white);
+}
+
+.bot-avatar {
+  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  color: var(--white);
+}
+
+/* Bubbles */
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 75%;
+}
+
+.user-row .message-content {
+  align-items: flex-end;
+}
+
+.bot-row .message-content {
+  align-items: flex-start;
+}
+
+.message-bubble {
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow-sm);
+  word-break: break-word;
+}
+
+.user-row .message-bubble {
+  background-color: var(--primary);
+  color: var(--white);
+  border-bottom-right-radius: 4px;
+}
+
+.bot-row .message-bubble {
+  background-color: var(--white);
+  color: var(--text-main);
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--gray-200);
+}
+
+/* Warning Card for LOW_CONFIDENCE */
+.warning-card {
+  background-color: var(--warning-light);
+  border: 2px solid var(--warning);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+}
+
+.warning-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #b45309; /* dark warning color */
+}
+
+.warning-icon {
+  color: var(--warning);
+  flex-shrink: 0;
+}
+
+.warning-title {
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-family-heading);
+}
+
+.warning-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-top: 1px dashed rgba(245, 158, 11, 0.3);
+  padding-top: 0.5rem;
+}
+
+.warning-confidence-box {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.warning-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #92400e;
+}
+
+.warning-symptom-list {
+  list-style: none;
+  padding-left: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.warning-symptom-item {
+  font-size: 0.875rem;
+  color: #78350f;
+  text-transform: capitalize;
+}
+
+.warning-value {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #78350f;
+}
+
+@media (max-width: 640px) {
+  .message-content {
+    max-width: 85%;
+  }
+  .warning-card {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   NEEDS_MORE card — doctor-style follow-up question (blue/teal tone)
+   "I'm asking you", not "something went wrong"
+   ========================================================================== */
+
+.needs-more-card {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 2px solid #3b82f6;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+}
+
+.nm-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1d4ed8;
+}
+
+.nm-icon {
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.nm-title {
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-family-heading);
+  color: #1e40af;
+}
+
+.nm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-top: 1px dashed rgba(59, 130, 246, 0.35);
+  padding-top: 0.6rem;
+}
+
+.nm-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nm-symptom-list {
+  list-style: none;
+  padding-left: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.nm-symptom-item {
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.nm-recognised {
+  color: #15803d;    /* green — confirmed */
+  font-weight: 600;
+}
+
+.nm-accumulated {
+  color: #1e40af;    /* blue — on-file */
+}
+
+.nm-suggested {
+  color: #0f172a;    /* dark — suggestions */
+}
+
+.nm-footer {
+  font-size: 0.85rem;
+  color: #1e40af;
+  font-style: italic;
+  border-top: 1px dashed rgba(59, 130, 246, 0.35);
+  padding-top: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .needs-more-card {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   MAX_ROUNDS_REACHED card — diagnosis inconclusive (muted slate tone)
+   ========================================================================== */
+
+.max-rounds-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 2px solid #94a3b8;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+}
+
+.mr-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #64748b;
+}
+
+.mr-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.mr-title {
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-family-heading);
+  color: #475569;
+}
+
+.mr-body {
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.6;
+  margin: 0;
+  border-top: 1px dashed rgba(148, 163, 184, 0.5);
+  padding-top: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .max-rounds-card {
+    max-width: 100%;
+  }
+}
+

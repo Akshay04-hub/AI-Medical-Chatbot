@@ -1,0 +1,48 @@
+{
+  "best_model": "RandomForest",
+  "cv_folds": 5,
+  "scoring": "accuracy",
+  "best_mean_cv": 1.0,
+  "best_std_cv": 0.0,
+  "all_models": [
+    {
+      "model": "RandomForest",
+      "mean_cv": 1.0,
+      "std_cv": 0.0,
+      "folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 2.67
+    },
+    {
+      "model": "SVM",
+      "mean_cv": 1.0,
+      "std_cv": 0.0,
+      "folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 2.85
+    },
+    {
+      "model": "XGBoost",
+      "mean_cv": 1.0,
+      "std_cv": 0.0,
+      "folds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "elapsed_s": 16.85
+    }
+  ]
+}

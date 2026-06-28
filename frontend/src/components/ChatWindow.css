@@ -1,0 +1,64 @@
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  background-color: var(--gray-50);
+  padding: 1.5rem;
+  min-height: 400px;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.empty-chat-state {
+  margin: auto;
+  max-width: 420px;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  animation: fadeInUp 0.5s ease;
+}
+
+.welcome-emoji {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  animation: pulse-glow 2s infinite ease-in-out;
+  background-color: var(--white);
+  padding: 1rem;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-chat-state h3 {
+  font-family: var(--font-family-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+
+.empty-chat-state p {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+  line-height: 1.6;
+}
+
+.loading-row {
+  display: flex;
+  margin-bottom: 1.5rem;
+  align-self: flex-start;
+}
+
+@media (max-width: 640px) {
+  .chat-window {
+    padding: 1rem;
+    min-height: 350px;
+  }
+}

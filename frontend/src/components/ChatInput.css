@@ -1,0 +1,119 @@
+.chat-input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: var(--white);
+  padding: 1.25rem;
+  border-top: 1px solid var(--gray-200);
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+/* Suggestion pills */
+.suggestions-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  white-space: nowrap;
+}
+
+/* Hide scrollbar but allow swipe */
+.suggestions-container::-webkit-scrollbar {
+  display: none;
+}
+
+.suggestions-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.suggestions-list {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.suggestion-tag {
+  background-color: var(--gray-50);
+  color: var(--gray-700);
+  border: 1px solid var(--gray-200);
+  padding: 0.35rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.775rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.suggestion-tag:hover:not(:disabled) {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-color: rgba(30, 107, 242, 0.3);
+}
+
+/* Chat Form input row */
+.chat-form {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.chat-text-input {
+  flex: 1;
+  background-color: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  transition: all var(--transition-fast);
+}
+
+.chat-text-input:focus {
+  border-color: var(--primary);
+  background-color: var(--white);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.chat-send-btn {
+  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  color: var(--white);
+  padding: 0 1.25rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(30, 107, 242, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.chat-send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(30, 107, 242, 0.3);
+  filter: brightness(1.05);
+}
+
+.chat-send-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.chat-send-btn:disabled {
+  background: var(--gray-200);
+  color: var(--gray-400);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .chat-input-area {
+    padding: 0.75rem;
+  }
+  .chat-text-input {
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+  }
+}
